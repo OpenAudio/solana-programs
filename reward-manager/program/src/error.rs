@@ -67,6 +67,10 @@ pub enum AudiusProgramError {
     /// Invalid recipient
     #[error("Invalid Recipient")]
     InvalidRecipient,
+
+    /// Legacy settlement is paused while signed reward claims are migrated.
+    #[error("Legacy reward settlements are disabled")]
+    LegacySettlementsDisabled,
 }
 impl From<AudiusProgramError> for ProgramError {
     fn from(e: AudiusProgramError) -> Self {

@@ -816,42 +816,8 @@ impl Processor {
                     SubmitAttestationsArgs { id },
                 )
             }
-            Instructions::EvaluateAttestations(EvaluateAttestationsArgs {
-                amount,
-                id,
-                eth_recipient,
-            }) => {
-                msg!("Instruction: Transfer");
-
-                let verified_messages_info = next_account_info(account_info_iter)?;
-                let reward_manager_info = next_account_info(account_info_iter)?;
-                let reward_manager_authority_info = next_account_info(account_info_iter)?;
-                let reward_token_source_info = next_account_info(account_info_iter)?;
-                let reward_token_recipient_info = next_account_info(account_info_iter)?;
-                let transfer_account_info = next_account_info(account_info_iter)?;
-                let bot_oracle_info = next_account_info(account_info_iter)?;
-                let payer_info = next_account_info(account_info_iter)?;
-                let rent_info = next_account_info(account_info_iter)?;
-                let _token_program_id = next_account_info(account_info_iter)?;
-                let _system_program_id = next_account_info(account_info_iter)?;
-
-                Self::process_evaluate_attestations(
-                    program_id,
-                    verified_messages_info,
-                    reward_manager_info,
-                    reward_manager_authority_info,
-                    reward_token_source_info,
-                    reward_token_recipient_info,
-                    transfer_account_info,
-                    bot_oracle_info,
-                    payer_info,
-                    rent_info,
-                    EvaluateAttestationsArgs {
-                        amount,
-                        id,
-                        eth_recipient,
-                    },
-                )
+            Instructions::EvaluateAttestations(_) => {
+                Err(AudiusProgramError::LegacySettlementsDisabled.into())
             }
         }
     }
